@@ -135,7 +135,7 @@
           {
             "name": "population",
             "type": "integer",
-            "description": "US population."
+            "description": "US population (the latest year repeats the previous year's figure until updated)."
           },
           {
             "name": "covered_population",
@@ -146,6 +146,11 @@
             "name": "coverage_pct",
             "type": "number",
             "description": "Covered population as a share of the US population, percent (low in 2021 and in the latest months, which are still being reported)."
+          },
+          {
+            "name": "provisional",
+            "type": "boolean",
+            "description": "True for months in the latest year with less than 95% coverage, which will change as agencies report."
           }
         ],
         "primaryKey": [
@@ -158,7 +163,7 @@
     {
       "name": "violent-rate",
       "title": "The US violent crime rate in 2025 was less than half its 1991 peak",
-      "description": "Violent crimes reported per 100,000 people each year, 1985 to 2025 (per 100,000 of the population covered by reporting police agencies).",
+      "description": "Violent crimes reported per 100,000 people each year, 1985 to 2025 (per 100,000 of the population covered by reporting police agencies). The 2021 dip partly reflects the FBI's switch to a new reporting system, when a quarter of the population was not covered.",
       "resourceName": "annual",
       "specType": "plot",
       "spec": {
@@ -183,6 +188,21 @@
             "y": "violent_rate",
             "stroke": "#111827",
             "tip": true
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2021,
+                "v": 300,
+                "t": "2021: reporting gap"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "t",
+            "fontSize": 11,
+            "textAnchor": "middle"
           }
         ]
       }
