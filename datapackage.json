@@ -1,0 +1,191 @@
+{
+  "name": "us-crime-rates",
+  "title": "US Violent and Property Crime Rates Since 1985 (FBI)",
+  "description": "The US violent crime rate in 2025 was 330 offences per 100,000 people, the lowest since at least 1985 and less than half its 1991 peak of 798, and property crime fell to less than a third of its 1991 level, by the FBI's reported figures. Monthly reported violent and property crime and rates since January 1985, with the population the reporting police agencies cover, and yearly rates, from the FBI's Crime Data Explorer. Updated monthly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "US crime rate",
+    "violent crime rate by year",
+    "property crime rate",
+    "FBI crime data",
+    "Crime Data Explorer",
+    "is crime going down",
+    "crime statistics United States",
+    "UCR NIBRS",
+    "crime since 1985",
+    "murder robbery assault rates"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "FBI Crime Data Explorer data are a work of the US federal government: public domain in the United States under 17 U.S.C. 105",
+      "path": "https://www.copyright.gov/title17/92chap1.html#105"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FBI, Crime Data Explorer, summarized national violent (V) and property (P) crime API",
+      "path": "https://cde.ucr.cjis.gov/LATEST/summarized/national/V"
+    },
+    {
+      "title": "FBI Crime Data Explorer",
+      "path": "https://cde.ucr.cjis.gov/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 70,
+    "gate": {
+      "resources": {
+        "monthly": {
+          "key": "month",
+          "dateField": "month",
+          "minRows": 500
+        },
+        "annual": {
+          "key": "year",
+          "minRows": 40
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "annual",
+      "path": "data/annual.csv",
+      "title": "US violent and property crime rates per year (completed years)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "violent_rate",
+            "type": "number",
+            "description": "Violent crimes reported per 100,000 people in the year (sum of the monthly rates; per 100,000 of the population covered by reporting agencies)."
+          },
+          {
+            "name": "property_rate",
+            "type": "number",
+            "description": "Property crimes reported per 100,000 people in the year (as above)."
+          },
+          {
+            "name": "violent_offenses",
+            "type": "integer",
+            "description": "Violent crimes reported to the FBI in the year by participating agencies (not an estimate for the whole country)."
+          },
+          {
+            "name": "property_offenses",
+            "type": "integer",
+            "description": "Property crimes reported in the year by participating agencies."
+          },
+          {
+            "name": "average_coverage_pct",
+            "type": "number",
+            "description": "Average share of the US population covered by agencies that reported, percent."
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    },
+    {
+      "name": "monthly",
+      "path": "data/monthly.csv",
+      "title": "US violent and property crime reported each month",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "Month (first day)."
+          },
+          {
+            "name": "violent_offenses",
+            "type": "integer",
+            "description": "Violent crimes (murder, rape, robbery, aggravated assault) reported by participating agencies."
+          },
+          {
+            "name": "violent_rate",
+            "type": "number",
+            "description": "Violent crimes per 100,000 people covered by participating agencies, in the month."
+          },
+          {
+            "name": "property_offenses",
+            "type": "integer",
+            "description": "Property crimes (burglary, larceny-theft, motor vehicle theft) reported by participating agencies."
+          },
+          {
+            "name": "property_rate",
+            "type": "number",
+            "description": "Property crimes per 100,000 people covered, in the month."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "US population."
+          },
+          {
+            "name": "covered_population",
+            "type": "integer",
+            "description": "Population covered by agencies that reported for the month."
+          },
+          {
+            "name": "coverage_pct",
+            "type": "number",
+            "description": "Covered population as a share of the US population, percent (low in 2021 and in the latest months, which are still being reported)."
+          }
+        ],
+        "primaryKey": [
+          "month"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "violent-rate",
+      "title": "The US violent crime rate in 2025 was less than half its 1991 peak",
+      "description": "Violent crimes reported per 100,000 people each year, 1985 to 2025 (per 100,000 of the population covered by reporting police agencies).",
+      "resourceName": "annual",
+      "specType": "plot",
+      "spec": {
+        "height": 340,
+        "marginLeft": 48,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            850
+          ],
+          "label": "Violent crimes per 100,000 people"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "violent_rate",
+            "stroke": "#111827",
+            "tip": true
+          }
+        ]
+      }
+    }
+  ]
+}
